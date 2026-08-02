@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add habit — StreakFit</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="brand-link" href="{% url 'dashboard' %}"><span>←</span> Back to habits</a>
+    <section class="glass-card">
+      <p class="eyebrow">NEW HABIT</p>
+      <h1>What will you do today?</h1>
+      <p class="form-intro">Keep it clear and easy to check off.</p>
+      <form class="auth-form" method="post">
+        {% csrf_token %}
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <label for="id_name">Habit name</label>
+        <input id="id_name" name="name" type="text" maxlength="150" placeholder="e.g. Walk 10,000 steps" required autofocus>
+        <button class="button button-primary" type="submit">Add habit</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

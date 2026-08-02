@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food checker — StreakFit</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body>
+  <main class="app-container nutrition-page">
+    <nav class="app-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="{% url 'dashboard' %}"><span>⚡</span> StreakFit</a>
+      <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Habits</a>
+        <a class="active" href="{% url 'nutrition_lookup' %}">Nutrition</a>
+      </div>
+    </nav>
+    <header class="app-header">
+      <p class="eyebrow">NUTRITION LOOKUP</p>
+      <h1>Food checker</h1>
+      <p class="subtitle">Search packaged foods to view nutrition per 100 g.</p>
+    </header>
+
+    <form class="food-search" method="get">
+      <label class="sr-only" for="food">Food item</label>
+      <input id="food" name="food" value="{{ query }}" placeholder="e.g. Greek yogurt, oats, peanut butter" required>
+      <button class="button button-primary" type="submit">Check</button>
+    </form>
+
+    {% if nutrition %}
+      <section class="nutrition-result">
+        <p class="eyebrow">FOUND MATCH</p>
+        <h2>{{ nutrition.name }}</h2>
+        <p class="nutrition-serving">Nutrition values per 100 g</p>
+        <div class="nutrition-grid">
+          <article><strong>{{ nutrition.calories }}</strong><span>Calories</span></article>
+          <article><strong>{{ nutrition.protein }}g</strong><span>Protein</span></article>
+          <article><strong>{{ nutrition.fat }}g</strong><span>Fat</span></article>
+          <article><strong>{{ nutrition.sugar }}g</strong><span>Sugar</span></article>
+        </div>
+      </section>
+    {% elif no_result %}
+      <section class="empty-state">
+        <h2>No nutrition match found</h2>
+        <p>Try a more specific product name, or check your internet connection and try again.</p>
+      </section>
+    {% else %}
+      <section class="nutrition-hint"><span>⌕</span><p>Enter a food or product name to see its calories and macros.</p></section>
+    {% endif %}
+  </main>
+</body>
+</html>

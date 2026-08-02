@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit habit — StreakFit</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="brand-link" href="{% url 'dashboard' %}"><span>←</span> Back to dashboard</a>
+    <section class="glass-card">
+      <p class="eyebrow">EDIT HABIT</p>
+      <h1>Fine-tune your goal</h1>
+      <p class="form-intro">Your streak and completion history will be kept.</p>
+
+      <form class="auth-form" method="post">
+        {% csrf_token %}
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <label for="id_name">Habit name</label>
+        <input id="id_name" name="name" type="text" value="{{ habit.name }}" maxlength="150" required autofocus>
+        <button class="button button-primary" type="submit">Save changes</button>
+        <a class="text-link" href="{% url 'dashboard' %}">Cancel</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — StreakFit</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="brand-link" href="{% url 'landing' %}"><span>⚡</span> StreakFit</a>
+    <section class="glass-card">
+      <p class="eyebrow">START TODAY</p>
+      <h1>Create account</h1>
+      <p class="form-intro">Your next streak starts now.</p>
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}
+          {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        {% endfor %}
+        <button class="button button-primary" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </section>
+  </main>
+</body>
+</html>

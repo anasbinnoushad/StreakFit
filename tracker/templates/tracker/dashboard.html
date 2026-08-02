@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreakFit</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body>
+  <main class="app-container">
+    <nav class="app-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="{% url 'dashboard' %}"><span>⚡</span> StreakFit</a>
+      <div class="nav-links">
+        <a class="active" href="{% url 'dashboard' %}">Habits</a>
+        <a href="{% url 'nutrition_lookup' %}">Nutrition</a>
+      </div>
+    </nav>
+    <header class="app-header">
+      <div class="dashboard-topline"><p class="eyebrow">DAILY FITNESS</p><a href="{% url 'nutrition_lookup' %}">Food checker</a></div>
+      <div class="dashboard-title-row"><div><h1>StreakFit</h1><p class="subtitle">Small wins. Stronger streaks.</p></div><a class="small-primary-button" href="{% url 'add_habit' %}">+ Add habit</a></div>
+    </header>
+
+    <section class="habit-list" aria-label="Today's habits">
+      {% for habit in habits %}
+        <article class="habit-card {% if habit.is_completed_today %}done{% endif %}">
+          <div class="habit-info">
+            <h2>{{ habit.name }}</h2>
+            <p class="streak-text">🔥 <span class="streak-count">{{ habit.current_streak }}</span> day streak</p>
+          </div>
+          <div class="habit-actions">
+            <a class="icon-button" href="{% url 'edit_habit' habit.id %}" aria-label="Edit {{ habit.name }}" title="Edit habit">✎</a>
+            <form method="post" action="{% url 'delete_habit' habit.id %}" onsubmit="return confirm('Are you sure? You will lose your streak and history for this habit.');">
+              {% csrf_token %}
+              <button class="icon-button delete-button" type="submit" aria-label="Delete {{ habit.name }}" title="Delete habit">⌫</button>
+            </form>
+            <button class="complete-button {% if habit.is_completed_today %}checked{% endif %}"
+                    type="button"
+                    aria-label="Mark {{ habit.name }} as complete"
+                    data-url="{% url 'mark_habit_done' habit.id %}"
+                    {% if habit.is_completed_today %}disabled{% endif %}>
+              <span class="checkmark">✓</span>
+            </button>
+          </div>
+        </article>
+      {% empty %}
+        <section class="empty-state">
+          <h2>No habits yet</h2>
+          <p>Create habits in the Django admin to begin tracking your streaks.</p>
+        </section>
+      {% endfor %}
+    </section>
+  </main>
+  {% csrf_token %}
+  <script src="{% static 'tracker/js/app.js' %}"></script>
+</body>
+</html>

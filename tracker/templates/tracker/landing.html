@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreakFit — Build your daily momentum</title>
+  <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="landing-shell">
+    <div class="brand-mark" aria-hidden="true">⚡</div>
+    <p class="eyebrow">YOUR DAILY FITNESS COMPANION</p>
+    <h1>StreakFit</h1>
+    <p class="landing-copy">Turn simple habits into a routine you can feel proud of—one day at a time.</p>
+    <div class="landing-actions">
+      <a class="button button-primary" href="{% url 'login' %}">Log in</a>
+      <a class="button button-secondary" href="{% url 'signup' %}">Create account</a>
+    </div>
+  </main>
+</body>
+</html>
